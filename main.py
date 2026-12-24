@@ -29,6 +29,13 @@ def validate(text):
     assert isinstance(text, str) and text.strip(), "entry must be non-empty text"
     assert 1 <= len(text) <= 1000, f"entry is {len(text)} characters, cap is 1000"
     text.encode("utf-8")  # must be encodable as UTF-8
+    # The brief bans links in the entry text; the exchange must stand alone.
+    assert "http://" not in text and "https://" not in text, "no links in entry"
+    # Both Investor verdicts must survive: the question at 66 and the
+    # final word at 84. A truncated exchange is not the whole exchange.
+    assert "66 out of 100 so far" in text, "opening score missing"
+    assert "84 out of 100" in text, "final score missing"
+    assert text.startswith("TrueMeter."), "entry must open with the company"
     return text
 
 
