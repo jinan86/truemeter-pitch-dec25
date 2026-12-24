@@ -25,8 +25,12 @@ I answered: Yes. Tariff sheets are public, so tonight I rebuild one city's rate 
 The Investor, 84 out of 100: Zero difference, zero fee, and a twelve-month floor of $600 is a quiet promise I can respect."""
 
 
-def validate(text):
+def validate(text: str) -> str:
     assert isinstance(text, str) and text.strip(), "entry must be non-empty text"
+    # Exact character count is part of the entry: stray leading/trailing
+    # whitespace or a CR would silently change it, so reject both.
+    assert text == text.strip(), "entry must not have leading/trailing whitespace"
+    assert "\r" not in text, "entry must use LF line endings only"
     assert 1 <= len(text) <= 1000, f"entry is {len(text)} characters, cap is 1000"
     text.encode("utf-8")  # must be encodable as UTF-8
     # The brief bans links in the entry text; the exchange must stand alone.
